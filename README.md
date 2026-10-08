@@ -1,15 +1,15 @@
 # Northstar Services HR Leave Assistant
 
-An MCP server for employee leave management (Task 1) and a Georgian command-line
+An MCP server for employee leave management, and a Georgian command-line
 assistant that uses it and answers policy questions from the company documents
-with RAG (Task 2).
+with RAG.
 
 ## Requirements
 
 - Python 3.12
 - [uv](https://docs.astral.sh/uv/)
 - An **OpenAI API key** (chat model and embeddings) for the assistant and the
-  document index. Task 1 (database, MCP server, tests) runs without it.
+  document index. The database, MCP server and tests run without it.
 
 ## Setup
 
@@ -137,8 +137,6 @@ uv run python -m assistant.cli --employee E1001 --debug   # also print tool call
 The CLI starts the MCP server itself over stdio, with the employee role and a
 new conversation id per session. Example questions:
 
-Example questions:
-
 ```
 > რამდენი დღე შვებულება დამრჩა?
 > რამდენი დღე გადადის მომდევნო წელზე?
@@ -230,3 +228,9 @@ tests/                pytest tests
   needs the manager's consent. HR can cancel any pending or approved request.
 - **The HR role comes from the department.** Anyone in `HRS` may run the server
   as HR; there is no separate permission list.
+
+## Known limitations
+
+- Query rewriting: the LLM already turns the question into key words before
+  searching, but a heavily misspelled question can still return "not found";
+  an explicit spelling-correction step would make search more robust.

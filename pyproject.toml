@@ -1,5 +1,5 @@
 [project]
-name = "bdo-task"
+name = "mcp-hr-assistant"
 version = "0.1.0"
 description = "HR leave assistant: MCP server and Georgian RAG CLI"
 readme = "README.md"
